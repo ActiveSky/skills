@@ -34,6 +34,7 @@ Skills are stored once in `~/.agents/skills/` and linked into each agent's skill
 | [`lark-plus`](skills/lark-plus/SKILL.md) | Single-entry router for the official 28 Lark/Feishu skills (docs, Drive, Base, Sheets, IM, calendar, mail, tasks, meetings, wiki, OKR, approvals, and more). Uses the official `lark-cli`; the vendored snapshot is synced from `larksuite/cli` releases. | `lark-cli` |
 | [`zotero-plus`](skills/zotero-plus/SKILL.md) | Zotero toolbox with one entry point: translate arXiv papers into Chinese PDFs, resolve preprints to their published venue with CCF/CORE tiers, and keep attachment filenames and titles consistent. The vendored snapshot is synced from `ActiveSky/zotero-plus`. | `zotero-cli` (Zotero running with its local API enabled) |
 | [`mineru-document-extractor`](skills/mineru-document-extractor/SKILL.md) | Convert PDFs, scans, images, Office documents and web pages to Markdown/HTML/LaTeX/DOCX with `mineru-open-api`: `flash-extract` is token-free up to 10 MB / 20 pages, `extract` adds a token, VLM layout analysis, multiple formats and batch mode. Vendored by hand from `opendatalab/mineru-ecosystem`. | `mineru-open-api`; `MINERU_TOKEN` for `extract`/`crawl` |
+| [`ccfa`](skills/ccfa/SKILL.md) | CCF-A paper review and submission bundle: 7 CCFA-Skills sub-skills for idea review, scientific review, integrity audit, submission check, rebuttal, humanization and shared rules, plus 100+ venue guides (IJCAI, NeurIPS, ICML, ACL, AAAI, ...). The vendored snapshot is synced from `mikubaka88/CCFA-Skills`. | Python 3.10+ / `uv` for some scripts |
 
 ## Vendored CLI
 
@@ -76,6 +77,18 @@ Sync and validate locally:
 ./scripts/validate-zotero-plus.ps1
 ```
 
+## Vendored CCFA skills
+
+`ccfa` vendors seven review and submission sub-skills from [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills) under `skills/ccfa/ccf-*/`. The snapshot commit is recorded in [`skills/ccfa/UPSTREAM_VERSION`](skills/ccfa/UPSTREAM_VERSION). The upstream project is MIT-licensed; see [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE).
+
+The `ccf-paper-writer`, `ccf-pipeline-orchestrator` and `ccf-skill-forger` directories contain only the shared files referenced by the seven bundled sub-skills. Exemplar PDFs and the LaTeX template library are intentionally omitted. See [`skills/ccfa/THIRD_PARTY_NOTICES.md`](skills/ccfa/THIRD_PARTY_NOTICES.md) for the full vendoring scope and attribution.
+
+Install only this bundle:
+
+```shell
+npx skills add ActiveSky/skills --skill ccfa --global
+```
+
 ## Repository layout
 
 ```text
@@ -112,14 +125,22 @@ Sync and validate locally:
     │   └── scripts/
     │       ├── sync-lark-skills.ps1
     │       └── validate-lark-plus.ps1
-    └── zotero-plus/
+    ├── zotero-plus/
+    │   ├── SKILL.md
+    │   ├── UPSTREAM_VERSION
+    │   ├── LICENSE
+    │   ├── README.md / README.zh-CN.md
+    │   ├── data/     (ccf.json, rankings.json)
+    │   ├── scripts/  (translate, venue, workflow, naming)
+    │   └── state/
+    └── ccfa/
         ├── SKILL.md
         ├── UPSTREAM_VERSION
-        ├── LICENSE
-        ├── README.md / README.zh-CN.md
-        ├── data/     (ccf.json, rankings.json)
-        ├── scripts/  (translate, venue, workflow, naming)
-        └── state/
+        ├── UPSTREAM_LICENSE
+        ├── THIRD_PARTY_NOTICES.md
+        ├── ccf-*/    (7 vendored sub-skills)
+        ├── ccf-paper-writer/  (shared references only)
+        └── tools/
 ```
 
 ## Adding a skill
@@ -130,4 +151,4 @@ Sync and validate locally:
 
 ## License
 
-[MIT](LICENSE) for this repository's own code and documentation. The vendored `yuque-cli` source is attributed separately in [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md); its upstream package does not declare a license. The vendored Lark/Feishu skills come from [`larksuite/cli`](https://github.com/larksuite/cli) and are used under the MIT license; see [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE). The vendored `zotero-plus` snapshot comes from [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus) and is used under AGPL-3.0; see [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE).
+[MIT](LICENSE) for this repository's own code and documentation. The vendored `yuque-cli` source is attributed separately in [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md); its upstream package does not declare a license. The vendored Lark/Feishu skills come from [`larksuite/cli`](https://github.com/larksuite/cli) and are used under the MIT license; see [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE). The vendored `zotero-plus` snapshot comes from [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus) and is used under AGPL-3.0; see [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE). The vendored `ccfa` snapshot comes from [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills) and is used under the MIT license; see [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE).

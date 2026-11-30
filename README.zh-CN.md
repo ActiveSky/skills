@@ -34,6 +34,7 @@ skill 只在 `~/.agents/skills/` 存一份，再链接到各智能体的 skill �
 | [`lark-plus`](skills/lark-plus/SKILL.md) | 飞书官方 28 个 skill 的统一入口（文档、云空间、多维表格、表格、消息、日历、邮件、任务、会议、知识库、OKR、审批等）。依赖官方 `lark-cli`；内置快照由 `larksuite/cli` release 自动同步。 | `lark-cli` |
 | [`zotero-plus`](skills/zotero-plus/SKILL.md) | Zotero 论文库统一入口：把 arXiv 论文翻译成中文 PDF、解析预印本最终发表的会议/期刊并标注 CCF/CORE 等级、统一附件命名与标题。内置快照由 `ActiveSky/zotero-plus` 自动同步。 | `zotero-cli`（Zotero 运行中且开启本地 API） |
 | [`mineru-document-extractor`](skills/mineru-document-extractor/SKILL.md) | 用 `mineru-open-api` 把 PDF、扫描件、图片、Word/PowerPoint/Excel 和网页转成 Markdown/HTML/LaTeX/DOCX。`flash-extract` 免 Token（10 MB / 20 页内），`extract` 需要 Token（支持 VLM 版面分析、多格式与批量）。内置快照由 `opendatalab/mineru-ecosystem` 手工同步。 | `mineru-open-api`；`extract`/`crawl` 另需 `MINERU_TOKEN` |
+| [`ccfa`](skills/ccfa/SKILL.md) | CCF-A 论文评审与投稿技能包：聚合 CCFA-Skills 的 7 个核心子技能（选题判断、科学评审、完整性核验、投稿检查、rebuttal、humanization、common），内置 100+ 会议 venue guide（含 IJCAI/NeurIPS/ICML/ACL/AAAI）。内置快照来自 `mikubaka88/CCFA-Skills`。 | 部分脚本需要 Python 3.10+ / `uv` |
 
 ## 内置 CLI（vendored）
 
@@ -74,6 +75,18 @@ cd ~/.agents/skills/yuque-cli
 ```powershell
 ./scripts/sync-zotero-plus.ps1
 ./scripts/validate-zotero-plus.ps1
+```
+
+## 内置 CCFA skills
+
+`ccfa` 从 [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills) 聚合 7 个评审与投稿子技能，放在 `skills/ccfa/ccf-*/`。快照 commit 记录在 [`skills/ccfa/UPSTREAM_VERSION`](skills/ccfa/UPSTREAM_VERSION)。上游为 MIT 许可，见 [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE)。
+
+`ccf-paper-writer`、`ccf-pipeline-orchestrator`、`ccf-skill-forger` 只保留被这 7 个子技能引用的共享文件；exemplar PDF 和 LaTeX 模板库未打包。完整裁剪范围与署名见 [`skills/ccfa/THIRD_PARTY_NOTICES.md`](skills/ccfa/THIRD_PARTY_NOTICES.md)。
+
+只安装这个聚合包：
+
+```shell
+npx skills add ActiveSky/skills --skill ccfa --global
 ```
 
 ## 仓库结构
@@ -120,10 +133,18 @@ cd ~/.agents/skills/yuque-cli
     │   ├── data/     (ccf.json, rankings.json)
     │   ├── scripts/  (translate, venue, workflow, naming, outline)
     │   └── state/
-    └── mineru-document-extractor/
+    ├── mineru-document-extractor/
+    │   ├── SKILL.md
+    │   ├── CONTRIBUTING.md
+    │   └── UPSTREAM_VERSION
+    └── ccfa/
         ├── SKILL.md
-        ├── CONTRIBUTING.md
-        └── UPSTREAM_VERSION
+        ├── UPSTREAM_VERSION
+        ├── UPSTREAM_LICENSE
+        ├── THIRD_PARTY_NOTICES.md
+        ├── ccf-*/    (7 个 vendored 子技能)
+        ├── ccf-paper-writer/  (仅共享引用)
+        └── tools/
 ```
 
 ## 新增 skill
@@ -134,4 +155,4 @@ cd ~/.agents/skills/yuque-cli
 
 ## 许可证
 
-本仓库自己的代码与文档使用 [MIT](LICENSE)。vendored 的 `yuque-cli` 源码单独署名于 [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md)；上游包未声明许可证。内置的飞书 skills 来自 [`larksuite/cli`](https://github.com/larksuite/cli)，按 MIT 许可证使用，见 [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE)。内置的 `zotero-plus` 快照来自 [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus)，按 AGPL-3.0 许可证使用，见 [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE)。
+本仓库自己的代码与文档使用 [MIT](LICENSE)。vendored 的 `yuque-cli` 源码单独署名于 [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md)；上游包未声明许可证。内置的飞书 skills 来自 [`larksuite/cli`](https://github.com/larksuite/cli)，按 MIT 许可证使用，见 [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE)。内置的 `zotero-plus` 快照来自 [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus)，按 AGPL-3.0 许可证使用，见 [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE)。内置的 `ccfa` 快照来自 [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills)，按 MIT 许可证使用，见 [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE)。
