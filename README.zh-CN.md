@@ -35,6 +35,7 @@ skill 只在 `~/.agents/skills/` 存一份，再链接到各智能体的 skill �
 | [`zotero-plus`](skills/zotero-plus/SKILL.md) | Zotero 论文库统一入口：把 arXiv 论文翻译成中文 PDF、解析预印本最终发表的会议/期刊并标注 CCF/CORE 等级、统一附件命名与标题。内置快照由 `ActiveSky/zotero-plus` 自动同步。 | `zotero-cli`（Zotero 运行中且开启本地 API） |
 | [`mineru-document-extractor`](skills/mineru-document-extractor/SKILL.md) | 用 `mineru-open-api` 把 PDF、扫描件、图片、Word/PowerPoint/Excel 和网页转成 Markdown/HTML/LaTeX/DOCX。`flash-extract` 免 Token（10 MB / 20 页内），`extract` 需要 Token（支持 VLM 版面分析、多格式与批量）。内置快照由 `opendatalab/mineru-ecosystem` 手工同步。 | `mineru-open-api`；`extract`/`crawl` 另需 `MINERU_TOKEN` |
 | [`ccfa`](skills/ccfa/SKILL.md) | CCF-A 论文评审与投稿技能包：聚合 CCFA-Skills 的 7 个核心子技能（选题判断、科学评审、完整性核验、投稿检查、rebuttal、humanization、common），内置 100+ 会议 venue guide（含 IJCAI/NeurIPS/ICML/ACL/AAAI）。内置快照来自 `mikubaka88/CCFA-Skills`。 | 部分脚本需要 Python 3.10+ / `uv` |
+| [`tcapi`](skills/tencentcloud-api-skill/SKILL.md) | 腾讯云官方 API 助手：通过 `tccli` 查询、创建和管理 200+ 腾讯云产品资源。官方 `tencent-adm/tencentcloud-api-skill` ClawHub 包原样内置。 | 已配置凭证的 `tccli`，或执行 `tccli auth login` |
 
 ## 内置 CLI（vendored）
 
@@ -89,6 +90,19 @@ cd ~/.agents/skills/yuque-cli
 npx skills add ActiveSky/skills --skill ccfa --global
 ```
 
+## 内置腾讯云 API skill
+
+`tcapi` 是 `tencent-adm` 在 ClawHub 发布的腾讯云官方 API 助手。官方包已原样内置在
+[`skills/tencentcloud-api-skill/`](skills/tencentcloud-api-skill/)，来源、版本、指纹和
+MIT-0 许可证记录见
+[`THIRD_PARTY_NOTICES.md`](skills/tencentcloud-api-skill/THIRD_PARTY_NOTICES.md)。
+
+只安装这个 skill：
+
+```shell
+npx skills add ActiveSky/skills --skill tcapi --global
+```
+
 ## 仓库结构
 
 ```text
@@ -133,6 +147,15 @@ npx skills add ActiveSky/skills --skill ccfa --global
     │   ├── data/     (ccf.json, rankings.json)
     │   ├── scripts/  (translate, venue, workflow, naming, outline)
     │   └── state/
+    ├── tencentcloud-api-skill/
+    │   ├── SKILL.md
+    │   ├── UPSTREAM_VERSION
+    │   ├── UPSTREAM_LICENSE
+    │   ├── THIRD_PARTY_NOTICES.md
+    │   ├── skill-card.md
+    │   ├── _meta.json
+    │   ├── .clawhub/
+    │   └── references/
     ├── mineru-document-extractor/
     │   ├── SKILL.md
     │   ├── CONTRIBUTING.md
@@ -155,4 +178,4 @@ npx skills add ActiveSky/skills --skill ccfa --global
 
 ## 许可证
 
-本仓库自己的代码与文档使用 [MIT](LICENSE)。vendored 的 `yuque-cli` 源码单独署名于 [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md)；上游包未声明许可证。内置的飞书 skills 来自 [`larksuite/cli`](https://github.com/larksuite/cli)，按 MIT 许可证使用，见 [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE)。内置的 `zotero-plus` 快照来自 [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus)，按 AGPL-3.0 许可证使用，见 [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE)。内置的 `ccfa` 快照来自 [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills)，按 MIT 许可证使用，见 [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE)。
+本仓库自己的代码与文档使用 [MIT](LICENSE)。vendored 的 `yuque-cli` 源码单独署名于 [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md)；上游包未声明许可证。内置的飞书 skills 来自 [`larksuite/cli`](https://github.com/larksuite/cli)，按 MIT 许可证使用，见 [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE)。内置的 `zotero-plus` 快照来自 [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus)，按 AGPL-3.0 许可证使用，见 [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE)。内置的 `ccfa` 快照来自 [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills)，按 MIT 许可证使用，见 [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE)。内置的 `tencentcloud-api-skill` 包来自 [`tencent-adm/tencentcloud-api-skill`](https://clawhub.ai/tencent-adm/skills/tencentcloud-api-skill)，按 MIT-0 许可证使用，见 [`skills/tencentcloud-api-skill/UPSTREAM_LICENSE`](skills/tencentcloud-api-skill/UPSTREAM_LICENSE)。

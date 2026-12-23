@@ -1,0 +1,7 @@
+registry: https://clawhub.ai
+publisher: tencent-adm
+slug: tencentcloud-api-skill
+version: 1.0.3
+skill_frontmatter_version: 1.0.0
+origin_fingerprint: d109e776e0922d97e5afc725932d0c4e31b280f8b534d78139f7c0a144c356e1
+synced_at: 2026-12-23T00:00:00+08:00

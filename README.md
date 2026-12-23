@@ -35,6 +35,7 @@ Skills are stored once in `~/.agents/skills/` and linked into each agent's skill
 | [`zotero-plus`](skills/zotero-plus/SKILL.md) | Zotero toolbox with one entry point: translate arXiv papers into Chinese PDFs, resolve preprints to their published venue with CCF/CORE tiers, and keep attachment filenames and titles consistent. The vendored snapshot is synced from `ActiveSky/zotero-plus`. | `zotero-cli` (Zotero running with its local API enabled) |
 | [`mineru-document-extractor`](skills/mineru-document-extractor/SKILL.md) | Convert PDFs, scans, images, Office documents and web pages to Markdown/HTML/LaTeX/DOCX with `mineru-open-api`: `flash-extract` is token-free up to 10 MB / 20 pages, `extract` adds a token, VLM layout analysis, multiple formats and batch mode. Vendored by hand from `opendatalab/mineru-ecosystem`. | `mineru-open-api`; `MINERU_TOKEN` for `extract`/`crawl` |
 | [`ccfa`](skills/ccfa/SKILL.md) | CCF-A paper review and submission bundle: 7 CCFA-Skills sub-skills for idea review, scientific review, integrity audit, submission check, rebuttal, humanization and shared rules, plus 100+ venue guides (IJCAI, NeurIPS, ICML, ACL, AAAI, ...). The vendored snapshot is synced from `mikubaka88/CCFA-Skills`. | Python 3.10+ / `uv` for some scripts |
+| [`tcapi`](skills/tencentcloud-api-skill/SKILL.md) | Official Tencent Cloud API assistant for querying, creating, and managing Tencent Cloud resources across 200+ products through `tccli`. Vendored verbatim from the official `tencent-adm/tencentcloud-api-skill` ClawHub package. | `tccli` with configured credentials or `tccli auth login` |
 
 ## Vendored CLI
 
@@ -89,6 +90,20 @@ Install only this bundle:
 npx skills add ActiveSky/skills --skill ccfa --global
 ```
 
+## Vendored Tencent Cloud API skill
+
+`tcapi` is the official Tencent Cloud API assistant published by `tencent-adm` on
+ClawHub. The package is vendored verbatim under
+[`skills/tencentcloud-api-skill/`](skills/tencentcloud-api-skill/), with its source,
+version, fingerprint, and MIT-0 license recorded in
+[`THIRD_PARTY_NOTICES.md`](skills/tencentcloud-api-skill/THIRD_PARTY_NOTICES.md).
+
+Install only this skill:
+
+```shell
+npx skills add ActiveSky/skills --skill tcapi --global
+```
+
 ## Repository layout
 
 ```text
@@ -133,6 +148,15 @@ npx skills add ActiveSky/skills --skill ccfa --global
     │   ├── data/     (ccf.json, rankings.json)
     │   ├── scripts/  (translate, venue, workflow, naming)
     │   └── state/
+    ├── tencentcloud-api-skill/
+    │   ├── SKILL.md
+    │   ├── UPSTREAM_VERSION
+    │   ├── UPSTREAM_LICENSE
+    │   ├── THIRD_PARTY_NOTICES.md
+    │   ├── skill-card.md
+    │   ├── _meta.json
+    │   ├── .clawhub/
+    │   └── references/
     └── ccfa/
         ├── SKILL.md
         ├── UPSTREAM_VERSION
@@ -151,4 +175,4 @@ npx skills add ActiveSky/skills --skill ccfa --global
 
 ## License
 
-[MIT](LICENSE) for this repository's own code and documentation. The vendored `yuque-cli` source is attributed separately in [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md); its upstream package does not declare a license. The vendored Lark/Feishu skills come from [`larksuite/cli`](https://github.com/larksuite/cli) and are used under the MIT license; see [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE). The vendored `zotero-plus` snapshot comes from [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus) and is used under AGPL-3.0; see [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE). The vendored `ccfa` snapshot comes from [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills) and is used under the MIT license; see [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE).
+[MIT](LICENSE) for this repository's own code and documentation. The vendored `yuque-cli` source is attributed separately in [`skills/yuque-cli/THIRD_PARTY_NOTICES.md`](skills/yuque-cli/THIRD_PARTY_NOTICES.md); its upstream package does not declare a license. The vendored Lark/Feishu skills come from [`larksuite/cli`](https://github.com/larksuite/cli) and are used under the MIT license; see [`skills/lark-plus/UPSTREAM_LICENSE`](skills/lark-plus/UPSTREAM_LICENSE). The vendored `zotero-plus` snapshot comes from [`ActiveSky/zotero-plus`](https://github.com/ActiveSky/zotero-plus) and is used under AGPL-3.0; see [`skills/zotero-plus/LICENSE`](skills/zotero-plus/LICENSE). The vendored `ccfa` snapshot comes from [`mikubaka88/CCFA-Skills`](https://github.com/mikubaka88/CCFA-Skills) and is used under the MIT license; see [`skills/ccfa/UPSTREAM_LICENSE`](skills/ccfa/UPSTREAM_LICENSE). The vendored `tencentcloud-api-skill` package comes from [`tencent-adm/tencentcloud-api-skill`](https://clawhub.ai/tencent-adm/skills/tencentcloud-api-skill) and is used under the MIT-0 license; see [`skills/tencentcloud-api-skill/UPSTREAM_LICENSE`](skills/tencentcloud-api-skill/UPSTREAM_LICENSE).
